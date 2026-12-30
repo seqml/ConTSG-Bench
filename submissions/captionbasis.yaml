@@ -1,0 +1,62 @@
+model:
+  name: captionbasis
+  model_type: retrieval
+  native_condition: text
+  org: Yihao WANG
+  notes: Caption-derived additive curves and a seeded residual basis fitted to the training split.
+  code_link: https://github.com/WangYihao-Nik/CaptionBasis
+  reproducibility:
+    script_link: https://github.com/WangYihao-Nik/CaptionBasis/blob/fa7f1c864fc110774a263942c24bdf25769818e7/score.py
+    command: python resources.py --fetch --datasets synth-u && python score.py --datasets synth-u
+    commit: fa7f1c864fc110774a263942c24bdf25769818e7
+    notes: Unmodified ConTSG evaluator. Full training reference, 10 draws, seeds 0 to 2, sample standard deviation.
+results:
+- dataset: synth-u
+  condition_modality: text
+  n_runs: 3
+  metrics:
+    acd:
+      mean: 0.00291303
+      std: 0.00067731
+    crps:
+      mean: 0.74521939
+      std: 0.00712139
+    cttp:
+      mean: 41.22526341
+      std: 0.02474408
+    dtw:
+      mean: 5.77640773
+      std: 0.07527375
+    ed:
+      mean: 10.29725391
+      std: 0.08320298
+    fid:
+      mean: 0.38230655
+      std: 0.01090736
+    jftsd:
+      mean: 0.93427624
+      std: 0.01473361
+    joint_prdc_f1.precision:
+      mean: 0.99966667
+      std: 0.00038188
+    joint_prdc_f1.recall:
+      mean: 0.99891667
+      std: 0.00014434
+    kd:
+      mean: 0.00738412
+      std: 0.0020524
+    mdd:
+      mean: 0.00243402
+      std: 2.465e-05
+    prdc_f1.precision:
+      mean: 0.94716667
+      std: 0.00028868
+    prdc_f1.recall:
+      mean: 0.912
+      std: 0.0038487
+    sd:
+      mean: 0.01001915
+      std: 0.00911045
+    wape:
+      mean: 101.63570913
+      std: 0.89960525
