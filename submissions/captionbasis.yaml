@@ -7,7 +7,7 @@ model:
   code_link: https://github.com/WangYihao-Nik/CaptionBasis
   reproducibility:
     script_link: https://github.com/WangYihao-Nik/CaptionBasis/blob/fa7f1c864fc110774a263942c24bdf25769818e7/score.py
-    command: python resources.py --fetch --datasets synth-u && python score.py --datasets synth-u
+    command: python resources.py --fetch --datasets synth-u synth-m && python score.py --datasets synth-u synth-m
     commit: fa7f1c864fc110774a263942c24bdf25769818e7
     notes: Unmodified ConTSG evaluator. Full training reference, 10 draws, seeds 0 to 2, sample standard deviation.
 results:
@@ -60,3 +60,52 @@ results:
     wape:
       mean: 101.63570913
       std: 0.89960525
+- dataset: synth-m
+  condition_modality: text
+  n_runs: 3
+  metrics:
+    acd:
+      mean: 0.00278532
+      std: 0.0005708
+    crps:
+      mean: 0.74833697
+      std: 0.00700653
+    cttp:
+      mean: 36.86126422
+      std: 0.07174117
+    dtw:
+      mean: 10.84845991
+      std: 0.09899399
+    ed:
+      mean: 14.62178611
+      std: 0.12313433
+    fid:
+      mean: 0.20515173
+      std: 0.00674455
+    jftsd:
+      mean: 0.30946172
+      std: 0.00522971
+    joint_prdc_f1.precision:
+      mean: 1.0
+      std: 0.0
+    joint_prdc_f1.recall:
+      mean: 1.0
+      std: 0.0
+    kd:
+      mean: 0.0097965
+      std: 0.00661756
+    mdd:
+      mean: 0.00222942
+      std: 4.021e-05
+    prdc_f1.precision:
+      mean: 0.99608333
+      std: 0.00052042
+    prdc_f1.recall:
+      mean: 0.996
+      std: 0.00114564
+    sd:
+      mean: 0.01872429
+      std: 0.00909441
+    wape:
+      mean: 101.24395498
+      std: 0.93080843
